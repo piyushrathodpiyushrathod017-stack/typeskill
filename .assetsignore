@@ -1,0 +1,12 @@
+# Never publish repository internals or tooling as public site assets
+.git/
+.gitignore
+.wrangler/
+node_modules/
+.assetsignore
+.env
+.env.*
+*.log
+*.md
+wrangler.jsonc
+dev-server.js
