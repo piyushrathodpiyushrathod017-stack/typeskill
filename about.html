@@ -15,6 +15,168 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Founder spotlight — About page only */
+    .founder-section {
+      max-width: 1040px;
+      margin: 8px auto 56px;
+      padding: 0 20px;
+    }
+
+    .founder-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 40px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg, 16px);
+      box-shadow: var(--shadow-lg, 0 8px 40px rgba(0, 0, 0, 0.08));
+      color: #f8fafc;
+      overflow: hidden;
+    }
+
+    .founder-card::before,
+    .founder-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .founder-card::before {
+      width: 360px;
+      height: 360px;
+      top: -200px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.35), transparent 70%);
+    }
+
+    .founder-card::after {
+      width: 260px;
+      height: 260px;
+      bottom: -180px;
+      left: 180px;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.18), transparent 70%);
+    }
+
+    .founder-photo-wrap {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+    }
+
+    .founder-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: var(--radius, 12px);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .founder-photo-wrap figcaption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      right: 16px;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+
+    .founder-info {
+      position: relative;
+      z-index: 1;
+    }
+
+    .founder-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .founder-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: #60a5fa;
+      border-radius: 2px;
+    }
+
+    .founder-role {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 14px;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #bfdbfe;
+    }
+
+    .founder-name {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .founder-tagline {
+      margin: 0 0 20px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #93c5fd;
+    }
+
+    .founder-bio {
+      margin: 0 0 26px;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+
+    .founder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .founder-quote {
+      margin: 24px 0 0;
+      padding-left: 16px;
+      border-left: 3px solid var(--accent, #22c55e);
+      color: #e2e8f0;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 720px) {
+      .founder-card {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 28px;
+      }
+
+      .founder-photo {
+        aspect-ratio: 1 / 1;
+        object-position: center 15%;
+      }
+    }
+  </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://typeskilly.pages.dev/index.html"},{"@type":"ListItem","position":2,"name":"About","item":"https://typeskilly.pages.dev/about.html"}]}
 </script>
@@ -70,6 +232,26 @@
   </header>
   <main id="main-content">
     <section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">About</li></ol></nav><h1>About TypeSkill</h1></div></section>
+    <section class="founder-section" aria-labelledby="founder-heading">
+      <article class="founder-card">
+        <figure class="founder-photo-wrap">
+          <img class="founder-photo" src="assets/img/founder-piyush.png" alt="Piyush Vipulbhai Rathod, CEO and Founder of TypeSkill" width="300" height="375" loading="lazy">
+          <figcaption>The face behind TypeSkill</figcaption>
+        </figure>
+        <div class="founder-info">
+          <span class="founder-eyebrow">Leadership</span>
+          <h2 class="founder-name" id="founder-heading">Piyush Vipulbhai Rathod</h2>
+          <span class="founder-role">CEO &amp; Founder</span>
+          <p class="founder-tagline">Building a world where learning to type is free, simple, and for everyone.</p>
+          <p class="founder-bio">Piyush founded TypeSkill to give learners a clean, trustworthy place to build real keyboard skills. He leads the platform's mission with a focus on original educational content, thoughtful design, and tools that help students grow in confidence — both online and in the classroom.</p>
+          <p class="founder-quote">"Typing is more than speed — it's the confidence to express ideas and access opportunity."</p>
+          <div class="founder-actions">
+            <a href="contact.html" class="btn btn-primary">Get in touch</a>
+            <a href="lessons.html" class="btn btn-secondary">Explore Lessons</a>
+          </div>
+        </div>
+      </article>
+    </section>
     <div class="content">
       <h2>Our Mission</h2>
       <p>TypeSkill was created to provide free, high-quality typing education to students and learners around the world. We believe that typing is a foundational skill that opens doors to academic success, career opportunities, and digital confidence.</p>
