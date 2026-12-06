@@ -500,3 +500,56 @@ function generateLessonSteps(lesson) {
 
   return steps;
 }
+
+// TypeSkill — Lesson Units (modeled on the typing.com lesson library)
+// Groups the 30 original lessons into themed units with progress tracking.
+var UNIT_DATA = [
+  {
+    id: 'starting-out',
+    title: 'Starting Out',
+    subtitle: 'Home row foundations — J, F and Space',
+    icon: '🏁',
+    lessons: ['B1', 'B2', 'B3', 'B4', 'B5']
+  },
+  {
+    id: 'reaching-out',
+    title: 'Reaching Out',
+    subtitle: 'Top row, bottom row and capital letters',
+    icon: '⬆️',
+    lessons: ['B6', 'B7', 'B8']
+  },
+  {
+    id: 'the-home-stretch',
+    title: 'The Home Stretch',
+    subtitle: 'Sentences, numbers and punctuation',
+    icon: '🏁',
+    lessons: ['B9', 'B10', 'I1', 'I2']
+  },
+  {
+    id: 'wrapping-up',
+    title: 'Wrapping Up',
+    subtitle: 'Intermediate speed and accuracy builders',
+    icon: '🎯',
+    lessons: ['I3', 'I4', 'I5', 'I6', 'I7', 'I8', 'I9', 'I10']
+  },
+  {
+    id: 'advanced-mastery',
+    title: 'Advanced Mastery',
+    subtitle: 'Paragraphs, symbols and mastery challenge',
+    icon: '🏆',
+    lessons: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10']
+  }
+];
+
+// Category tabs for the lesson library (left navigation).
+var LESSON_CATEGORIES = [
+  { id: 'all', label: 'Learn to Type', units: ['starting-out', 'reaching-out', 'the-home-stretch', 'wrapping-up', 'advanced-mastery'] },
+  { id: 'applied', label: 'Applied Typing', units: [] },
+  { id: 'beyond', label: 'Beyond Typing', units: [] },
+  { id: 'computer', label: 'Computer Applications', units: [] },
+  { id: 'adaptive', label: 'Adaptive Practice', units: [] }
+];
+
+function getLessonById(id) {
+  return LESSON_DATA.find(function(l) { return l.id === id; }) || null;
+}
