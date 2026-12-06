@@ -1,11 +1,12 @@
-# Cloudflare Pages redirect rules
+# Cloudflare Pages / Workers redirect rules
 # Custom 404 handled by wrangler.jsonc (not_found_handling: 404-page)
 
 # Legacy shortcuts
 /11  /admin-login.html  301
 
-# Ensure clean URLs
+# Canonical homepage
 /index.html  /  301
 
-# Direct extensionless access — Cloudflare Pages auto-serves .html files.
-# No rewrite rules needed; they conflict with auto-detection and create redirect loops.
+# Extensionless access: Cloudflare auto-serves .html files.
+# No rewrite rules needed; rewrite rules conflict with auto-detection
+# and create redirect loops.

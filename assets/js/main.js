@@ -91,21 +91,48 @@
     });
   });
 
+  // Cookie consent: the banner markup lives in each page's HTML (static),
+  // this handles the user's choice and updates Google consent mode.
   (function() {
-    if (localStorage.getItem('typeskill_cookie_consent')) return;
-    var banner = document.createElement('div');
-    banner.id = 'cookie-banner';
-    banner.setAttribute('role', 'alert');
-    banner.innerHTML =
-      '<div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">' +
-      '<p style="margin:0;font-size:0.85rem;color:var(--text-secondary, #4B5563)">We use essential cookies for basic functionality. By continuing, you accept our <a href="cookie-policy.html" style="color:var(--primary, #2563EB);text-decoration:underline">Cookie Policy</a>.</p>' +
-      '<button id="cookie-accept" class="btn btn-sm btn-primary" style="white-space:nowrap">Accept</button>' +
-      '</div>';
-    banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E5E7EB;padding:12px 20px;z-index:9999;box-shadow:0 -4px 12px rgba(0,0,0,0.05);font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    document.body.appendChild(banner);
-    document.getElementById('cookie-accept').addEventListener('click', function() {
-      localStorage.setItem('typeskill_cookie_consent', 'true');
-      banner.remove();
-    });
+    function initConsent() {
+      var KEY = 'typeskill_cookie_consent';
+      var banner = document.getElementById('cookie-banner');
+      var acceptBtn = document.getElementById('cookie-accept');
+      var rejectBtn = document.getElementById('cookie-reject');
+      var stored = null;
+      try { stored = localStorage.getItem(KEY); } catch (e) {}
+
+      function updateConsent(granted) {
+        if (typeof gtag === 'function') {
+          gtag('consent', 'update', {
+            'ad_storage': granted ? 'granted' : 'denied',
+            'analytics_storage': granted ? 'granted' : 'denied',
+            'ad_user_data': granted ? 'granted' : 'denied',
+            'ad_personalization': granted ? 'granted' : 'denied'
+          });
+        }
+        window.dispatchEvent(new CustomEvent('typeskill:consent', { detail: { granted: granted } }));
+      }
+
+      function choose(granted) {
+        try { localStorage.setItem(KEY, granted ? 'accepted' : 'rejected'); } catch (e) {}
+        if (banner) banner.classList.add('cookie-banner-hidden');
+        updateConsent(granted);
+      }
+
+      if (stored === 'accepted' || stored === 'true') updateConsent(true);
+      else if (stored === 'rejected') updateConsent(false);
+
+      if (stored && banner) banner.classList.add('cookie-banner-hidden');
+
+      if (acceptBtn) acceptBtn.addEventListener('click', function() { choose(true); });
+      if (rejectBtn) rejectBtn.addEventListener('click', function() { choose(false); });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initConsent);
+    } else {
+      initConsent();
+    }
   })();
 })();

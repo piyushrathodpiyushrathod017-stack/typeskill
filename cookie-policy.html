@@ -5,6 +5,7 @@
   <title>Cookie Policy & Privacy — TypeSkill</title>
   <meta name="description" content="TypeSkill Cookie Policy explains how we use cookies and similar tracking technologies on our typing education platform. Learn how to manage your cookie preferences.">
   <meta name="robots" content="index, follow">
+  <meta name="author" content="TypeSkill Editorial Team">
   <meta property="og:title" content="Cookie Policy — TypeSkill">
   <meta property="og:description" content="TypeSkill Cookie Policy explains how we use cookies and similar tracking technologies on our typing education platform.">
   <meta property="og:url" content="https://typeskilly.pages.dev/cookie-policy">
@@ -47,13 +48,16 @@
 
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1738328399720616" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <link rel="dns-prefetch" href="https://www.google-analytics.com">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header" role="banner">
     <div class="header-inner">
       <a href="index.html" class="logo" aria-label="TypeSkill home">
-        <img src="assets/img/logo.webp" alt="TypeSkill" class="logo-image">
+        <img src="assets/img/logo.webp" alt="TypeSkill" class="logo-image" width="600" height="200">
       </a>
       <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -146,9 +150,15 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo" aria-label="TypeSkill home">
-            <img src="assets/img/logo.webp" alt="TypeSkill" class="logo-image">
+            <img src="assets/img/logo.webp" alt="TypeSkill" class="logo-image" width="600" height="200">
           </a>
           <p>Learn typing faster with simple, guided practice. TypeSkill provides free educational typing tools for students and learners worldwide.</p>
+          <form class="footer-search" action="search.html" method="get" role="search">
+            <label class="sr-only" for="footer-search-input">Search TypeSkill</label>
+            <input type="search" id="footer-search-input" name="q" placeholder="Search lessons, tests, articles…" autocomplete="off">
+            <button type="submit" class="btn btn-sm btn-primary">Search</button>
+          </form>
+
         </div>
         <div class="footer-col">
           <h4>Quick Links</h4>
@@ -183,13 +193,25 @@
       <div class="footer-bottom">
         <span>&copy; 2026 TypeSkill. All rights reserved.</span>
         <div class="footer-social">
-
-<a href="mailto:contact@typeskill.academy" aria-label="Email">Email</a>
+          <a href="mailto:contact@typeskill.academy" aria-label="Email TypeSkill">Email</a>
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftypeskilly.pages.dev&amp;text=TypeSkill%20%E2%80%94%20free%20typing%20lessons%20and%20practice" target="_blank" rel="noopener noreferrer" aria-label="Share TypeSkill on X">X</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftypeskilly.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Share TypeSkill on Facebook">Facebook</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftypeskilly.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Share TypeSkill on LinkedIn">LinkedIn</a>
         </div>
       </div>
     </div>
   </footer>
   <script src="assets/js/main.js"></script>
+  <!-- Cookie consent (GDPR-friendly, static markup) -->
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent">
+    <div class="cookie-banner-inner">
+      <p class="cookie-banner-text">We use essential cookies to make TypeSkill work. With your permission we also use analytics and advertising cookies. Read our <a href="cookie-policy.html">Cookie Policy</a>.</p>
+      <div class="cookie-banner-actions">
+        <button type="button" id="cookie-reject" class="btn btn-sm btn-secondary">Reject non-essential</button>
+        <button type="button" id="cookie-accept" class="btn btn-sm btn-primary">Accept all</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
 
