@@ -283,6 +283,9 @@
       saved.lastPractice = new Date().toISOString();
       saved.totalPractices = (saved.totalPractices || 0) + 1;
       localStorage.setItem('typeskill_progress', JSON.stringify(saved));
+      window.dispatchEvent(new CustomEvent('typeskill:practice-result', {
+        detail: { wpm: wpm, accuracy: accuracy, at: new Date().toISOString() }
+      }));
     } catch (e) {}
   }
 

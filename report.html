@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Typing Report — TypeSkill</title>
+  <meta name="description" content="Your private TypeSkill report: typing speed, accuracy, lessons completed, practice history and a plan to get faster.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="typeskill-auth" content="required">
+  <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
+  <link rel="preconnect" href="https://accounts.google.com">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/auth-ui.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied', 'analytics_storage': 'denied',
+      'ad_user_data': 'denied', 'ad_personalization': 'denied',
+      'functionality_storage': 'granted', 'security_storage': 'granted'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P0801YN2DY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P0801YN2DY', { anonymize_ip: true });
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="TypeSkill home">
+        <img src="assets/img/logo.webp" alt="TypeSkill" class="logo-image" width="600" height="200">
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="speed-test.html">Speed Test</a>
+        <a href="typing-practice.html">Practice</a>
+        <a href="student-dashboard.html">Dashboard</a>
+        <a href="report.html" class="active">My Report</a>
+        <a href="certificate.html">Certificate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ts-report-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="student-dashboard.html">Dashboard</a></li><li aria-current="page">My Report</li></ol></nav>
+        <div class="ts-report-head">
+          <div class="ts-report-id">
+            <img id="report-avatar" class="ts-report-avatar" alt="" width="60" height="60" referrerpolicy="no-referrer" hidden>
+            <span id="report-avatar-fallback" class="ts-report-avatar-fallback" aria-hidden="true" hidden></span>
+            <div>
+              <h1>Your typing report</h1>
+              <p id="report-name">Student</p>
+              <p class="ts-report-date" id="report-date">Generated today</p>
+            </div>
+          </div>
+          <div class="ts-report-actions">
+            <a href="speed-test.html" class="btn btn-primary">Take a speed test</a>
+            <button type="button" class="btn btn-secondary" id="report-print">Download / Print</button>
+          </div>
+        </div>
+        <span class="ts-level-chip" id="report-level">&#x1F4C8; Level: Getting started</span>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:32px">
+      <div class="container">
+        <div class="ts-report-grid" id="report-stats" aria-live="polite"></div>
+
+        <div class="ts-report-cols">
+          <div>
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <h2>Speed &amp; accuracy trend</h2>
+                <p>Most recent sessions</p>
+              </div>
+              <div class="ts-chart-wrap" id="report-chart"></div>
+            </div>
+
+            <div class="ts-panel">
+              <div class="ts-panel-head">
+                <h2>Recent activity</h2>
+                <p>Your latest sessions</p>
+              </div>
+              <ul class="ts-timeline" id="report-timeline"></ul>
+            </div>
+          </div>
+
+          <div>
+            <div class="ts-panel">
+              <div class="ts-panel-head"><h2>Progress toward your goals</h2></div>
+              <div id="report-goals"></div>
+            </div>
+
+            <div class="ts-panel">
+              <div class="ts-panel-head"><h2>Your next steps</h2></div>
+              <p class="ts-panel-sub">A plan built from your own results.</p>
+              <div class="ts-advice" id="report-advice"></div>
+            </div>
+
+            <div class="ts-panel">
+              <div class="ts-panel-head"><h2>Achievements</h2></div>
+              <div class="ts-badge-grid" id="report-badges"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="ts-report-note">
+          &#x1F512; <strong>Private by design.</strong> This report is only shown after you sign in with Google. Your typing results are stored in this browser and linked to your Google account on this device. Clearing browser storage removes them.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 TypeSkill. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/auth.js" data-ts-auth></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/report.js"></script>
+</body>
+</html>

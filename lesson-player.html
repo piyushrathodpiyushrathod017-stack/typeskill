@@ -1974,6 +1974,9 @@
         lp.attempts = (lp.attempts || 0) + 1;
         prog[id] = lp;
         localStorage.setItem('typeskill_lessons', JSON.stringify(prog));
+        window.dispatchEvent(new CustomEvent('typeskill:lesson-result', {
+          detail: { lessonId: id, wpm: wpm, accuracy: accuracy, at: new Date().toISOString() }
+        }));
         var completed = 0;
         for (var key in prog) {
           if (prog[key] && prog[key].completed) completed++;

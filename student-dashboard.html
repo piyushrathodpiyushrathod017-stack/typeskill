@@ -5,6 +5,7 @@
   <title>Student Typing Dashboard — TypeSkill</title>
   <meta name="description" content="Track your typing progress with our free dashboard. Monitor your WPM, accuracy, lessons completed, and practice streaks online.">
   <meta name="robots" content="index, follow">
+  <meta name="typeskill-auth" content="required">
   <meta name="author" content="TypeSkill Editorial Team">
   <meta property="og:title" content="Student Dashboard — TypeSkill">
   <meta property="og:description" content="View your typing progress dashboard. Track WPM, accuracy, lessons completed, and practice streaks.">
@@ -18,6 +19,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/auth-ui.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://typeskilly.pages.dev/"},{"@type":"ListItem","position":2,"name":"Dashboard","item":"https://typeskilly.pages.dev/student-dashboard"}]}
 </script>
@@ -247,6 +249,8 @@
     </section>
   </main>
   
+  <script src="assets/js/auth.js" data-ts-auth></script>
+  <script src="assets/js/auth-extras.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/dashboard.js"></script>
 

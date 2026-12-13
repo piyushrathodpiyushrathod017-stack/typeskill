@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in with Google — TypeSkill</title>
+  <meta name="description" content="Sign in with Google to unlock your TypeSkill dashboard, typing report, speed history and certificate.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
+  <link rel="preconnect" href="https://accounts.google.com">
+  <link rel="preconnect" href="https://www.googleapis.com">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/auth-ui.css">
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied', 'analytics_storage': 'denied',
+      'ad_user_data': 'denied', 'ad_personalization': 'denied',
+      'functionality_storage': 'granted', 'security_storage': 'granted'
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P0801YN2DY"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-P0801YN2DY', { anonymize_ip: true });
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="TypeSkill home">
+        <img src="assets/img/logo.webp" alt="TypeSkill" class="logo-image" width="600" height="200">
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="lessons.html">Lessons</a>
+        <a href="speed-test.html">Speed Test</a>
+        <a href="typing-practice.html">Practice</a>
+        <a href="student-dashboard.html">Dashboard</a>
+        <a href="report.html">My Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="ts-login-page">
+    <section class="ts-login-story" aria-labelledby="story-title">
+      <span class="ts-login-badge">&#x2728; Your personal typing space</span>
+      <h1 id="story-title">Every keystroke counts. See yours add up.</h1>
+      <p class="ts-login-lead">Sign in with Google to keep your speed tests, lessons and practice in one place — and turn your progress into a report you can actually use.</p>
+      <ul class="ts-login-points">
+        <li><span class="ts-login-point-icon" aria-hidden="true">&#x26A1;</span><span><strong>Track real speed</strong><br>See WPM and accuracy improve test after test.</span></li>
+        <li><span class="ts-login-point-icon" aria-hidden="true">&#x1F4DA;</span><span><strong>Follow your lessons</strong><br>Know exactly what you have finished and what is next.</span></li>
+        <li><span class="ts-login-point-icon" aria-hidden="true">&#x1F3C6;</span><span><strong>Earn your certificate</strong><br>Print a personalized certificate with your real results.</span></li>
+      </ul>
+      <div class="ts-login-proof" aria-hidden="true">
+        <div><strong>30</strong><span>guided lessons</span></div>
+        <div><strong>1&ndash;5 min</strong><span>speed tests</span></div>
+        <div><strong>100%</strong><span>free</span></div>
+      </div>
+    </section>
+
+    <section class="ts-login-side" aria-labelledby="signin-title">
+      <div class="ts-login-card">
+        <h2 id="signin-title">Welcome to TypeSkill</h2>
+        <p class="ts-login-sub">One tap and you are in. No password to remember.</p>
+        <div class="ts-gsi" data-google-signin data-theme="filled_blue" data-shape="pill" data-text="signin_with" data-size="large"></div>
+        <p class="ts-auth-error" role="alert" hidden></p>
+        <div class="ts-login-divider">Secure sign-in</div>
+        <div class="ts-login-note">
+          <span aria-hidden="true">&#x1F512;</span>
+          <span>We only use your Google name, email and picture to personalize your dashboard. Your typing data stays in this browser.</span>
+        </div>
+        <a class="ts-login-back" href="index.html">&larr; Back to homepage</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 TypeSkill. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/auth.js" data-ts-auth></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var done = false;
+      function go(user) {
+        if (!user || done) return;
+        done = true;
+        var params = new URLSearchParams(location.search);
+        var next = params.get('next');
+        var target = 'student-dashboard.html';
+        if (next) {
+          try {
+            var url = new URL(next, location.href);
+            if (url.origin === location.origin) target = url.pathname + url.search + url.hash;
+          } catch (e) {}
+        }
+        location.replace(target);
+      }
+      window.addEventListener('typeskill:auth-ready', function (e) { go(e.detail && e.detail.user); });
+      if (window.TypeSkillAuth && window.TypeSkillAuth.isLoggedIn()) go(window.TypeSkillAuth.getUser());
+    })();
+  </script>
+</body>
+</html>

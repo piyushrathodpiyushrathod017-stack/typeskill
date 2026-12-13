@@ -226,6 +226,9 @@
       if (typeof window.saveProgress === 'function') {
         window.saveProgress({ totalTests: saved.totalTests, bestWpm: saved.bestWpm, bestAccuracy: saved.bestAccuracy });
       }
+      window.dispatchEvent(new CustomEvent('typeskill:test-result', {
+        detail: { wpm: wpm, accuracy: accuracy, mistakes: mistakes, mode: selectedTime, at: new Date().toISOString() }
+      }));
     } catch (e) {}
   }
 

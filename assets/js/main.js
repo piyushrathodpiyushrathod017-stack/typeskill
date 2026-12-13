@@ -135,4 +135,13 @@
       initConsent();
     }
   })();
+
+  // Google sign-in is available site-wide. Pages that need it load auth.js
+  // explicitly in <head>; this loader covers every other page.
+  if (!window.TypeSkillAuth && !document.querySelector('script[data-ts-auth]')) {
+    var authScript = document.createElement('script');
+    authScript.src = 'assets/js/auth.js';
+    authScript.setAttribute('data-ts-auth', 'true');
+    document.head.appendChild(authScript);
+  }
 })();
