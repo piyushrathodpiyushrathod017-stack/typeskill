@@ -14,6 +14,43 @@
     try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
   }
 
+  function number(value, fallback) {
+    var n = Number(value);
+    return isFinite(n) ? n : (fallback || 0);
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function formatDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    } catch (e) { return ''; }
+  }
+
+  /* Recorded test / practice rounds. Auth.js keeps this per signed-in user. */
+  function getHistory() {
+    try {
+      if (window.TypeSkillAuth && typeof window.TypeSkillAuth.getHistory === 'function') {
+        var h = window.TypeSkillAuth.getHistory();
+        if (Array.isArray(h)) return h;
+      }
+    } catch (e) {}
+    var fallback = safeGet('typeskill_history', []);
+    return Array.isArray(fallback) ? fallback : [];
+  }
+
+  /* A "session" = one completed speed test or practice round.
+   * Counters are authoritative (history is capped at 120 entries); history is
+   * only a fallback for older data that predates the counters. */
+  function countSessions(data, history) {
+    var counted = number(data.totalTests) + number(data.totalPractices);
+    return Math.max(counted, history.length);
+  }
+
   function updateGreeting() {
     var el = document.getElementById('dash-greeting');
     if (!el) return;
@@ -22,6 +59,15 @@
     if (h < 12) msg += 'morning';
     else if (h < 17) msg += 'afternoon';
     else msg += 'evening';
+
+    var user = null;
+    try {
+      if (window.TypeSkillAuth && typeof window.TypeSkillAuth.getUser === 'function') {
+        user = window.TypeSkillAuth.getUser();
+      }
+    } catch (e) {}
+    if (user && user.name) msg += ', ' + String(user.name).split(' ')[0];
+
     el.textContent = msg + '! Your typing progress at a glance.';
   }
 
@@ -64,7 +110,7 @@
     });
   }
 
-  function updateActivity() {
+  function updateActivity(sessions) {
     var data = safeGet('typeskill_progress', {});
     var lessons = safeGet('typeskill_lessons', {});
     var listEl = document.getElementById('activity-list');
@@ -80,8 +126,18 @@
       } catch(e) {}
     }
 
-    var tests = data.totalTests || 0;
-    if (tests > 0) activities.push({ text: tests + ' speed test' + (tests > 1 ? 's' : '') + ' taken', color: 'blue' });
+    if (sessions > 0) {
+      activities.push({ text: sessions + ' session' + (sessions > 1 ? 's' : '') + ' completed', color: 'blue' });
+      var tests = number(data.totalTests);
+      var practices = number(data.totalPractices);
+      if (tests > 0 || practices > 0) {
+        activities.push({
+          text: tests + ' speed test' + (tests === 1 ? '' : 's') + ' &middot; ' +
+            practices + ' practice round' + (practices === 1 ? '' : 's'),
+          color: 'blue'
+        });
+      }
+    }
 
     var games = data.totalGames || 0;
     if (games > 0) activities.push({ text: games + ' game' + (games > 1 ? 's' : '') + ' played', color: 'orange' });
@@ -162,9 +218,41 @@
     }
   }
 
+  function renderRecentSessions(history) {
+    var listEl = document.getElementById('recent-sessions-list');
+    if (!listEl) return;
+
+    var rows = (history || []).slice(0, 5).map(function (item) {
+      if (!item) return '';
+      var type = item.type === 'lesson' ? 'Lesson'
+        : item.type === 'practice' ? 'Practice'
+        : 'Speed test';
+      var color = item.type === 'lesson' ? 'green'
+        : item.type === 'practice' ? 'orange'
+        : 'blue';
+      var wpm = number(item.wpm);
+      var accuracy = number(item.accuracy);
+      var detail = wpm > 0 ? wpm + ' WPM &middot; ' + accuracy + '% accuracy' : accuracy + '% accuracy';
+      var date = formatDate(item.at);
+      return '<div class="activity-item">' +
+        '<span class="activity-dot ' + color + '"></span>' +
+        '<span>' + type + ' &mdash; ' + detail + '</span>' +
+        '<span class="session-date">' + esc(date) + '</span>' +
+        '</div>';
+    }).filter(Boolean);
+
+    if (!rows.length) {
+      rows.push('<div class="activity-item"><span class="activity-dot blue"></span>' +
+        '<span>No sessions recorded yet. Take a speed test to start.</span></div>');
+    }
+    listEl.innerHTML = rows.join('');
+  }
+
   function loadDashboard() {
     var data = safeGet('typeskill_progress', {});
     var lessons = safeGet('typeskill_lessons', {});
+    var history = getHistory();
+    var sessions = countSessions(data, history);
 
     var completedCount = 0;
     var bestLessonWpm = 0;
@@ -175,7 +263,16 @@
       if (lessons[k] && lessons[k].bestAccuracy && lessons[k].bestAccuracy > bestLessonAccuracy) bestLessonAccuracy = lessons[k].bestAccuracy;
     }
 
-    var hasData = completedCount > 0 || (data.bestWpm || 0) > 0 || (data.totalGames || 0) > 0;
+    var historyWpm = 0;
+    var historyAccuracy = 0;
+    history.forEach(function (item) {
+      if (!item) return;
+      historyWpm = Math.max(historyWpm, number(item.wpm));
+      historyAccuracy = Math.max(historyAccuracy, number(item.accuracy));
+    });
+
+    var hasData = completedCount > 0 || sessions > 0 ||
+      (data.bestWpm || 0) > 0 || (data.totalGames || 0) > 0;
 
     var emptyEl = document.getElementById('dash-empty');
     var contentEl = document.getElementById('dash-content');
@@ -184,27 +281,32 @@
 
     if (!hasData) return;
 
-    var bestWpm = Math.max(data.bestWpm || 0, bestLessonWpm);
-    var bestAccuracy = Math.max(data.bestAccuracy || 0, bestLessonAccuracy);
+    var bestWpm = Math.max(number(data.bestWpm), bestLessonWpm, historyWpm);
+    var bestAccuracy = Math.max(number(data.bestAccuracy), bestLessonAccuracy, historyAccuracy);
 
+    var elSessions = document.getElementById('dash-sessions');
     var elWpm = document.getElementById('dash-wpm');
     var elAccuracy = document.getElementById('dash-accuracy');
     var elLessons = document.getElementById('dash-lessons');
+    var elTests = document.getElementById('dash-tests');
     var elStreak = document.getElementById('dash-streak');
     var elGames = document.getElementById('dash-games');
     var elCerts = document.getElementById('dash-certificates');
 
+    if (elSessions) elSessions.textContent = sessions;
     if (elWpm) elWpm.textContent = bestWpm || 0;
     if (elAccuracy) elAccuracy.textContent = (bestAccuracy || 0) + '%';
     if (elLessons) elLessons.textContent = completedCount || 0;
+    if (elTests) elTests.textContent = number(data.totalTests);
     if (elStreak) elStreak.textContent = (data.streak || 0) + ' days';
     if (elGames) elGames.textContent = data.bestGameScore || 0;
     if (elCerts) elCerts.textContent = data.certificates || 0;
 
     updateBadges();
-    updateActivity();
+    updateActivity(sessions);
     updateProgressBars();
     updateSuggestion();
+    renderRecentSessions(history);
   }
 
   window.saveProgress = function(extra) {
@@ -239,13 +341,23 @@
     } catch(e) {}
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function() {
-      updateGreeting();
-      loadDashboard();
-    });
-  } else {
+  function bootDashboard() {
     updateGreeting();
     loadDashboard();
+    /* Re-render when a sign-in completes on this page (e.g. via the auth gate). */
+    try {
+      if (window.TypeSkillAuth && typeof window.TypeSkillAuth.onAuth === 'function') {
+        window.TypeSkillAuth.onAuth(function () {
+          updateGreeting();
+          loadDashboard();
+        });
+      }
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootDashboard);
+  } else {
+    bootDashboard();
   }
 })();

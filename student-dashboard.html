@@ -20,6 +20,11 @@
   <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/auth-ui.css">
+  <style>
+    /* Fit the eight dashboard stat cards cleanly on every screen width. */
+    .dashboard-grid-3.dash-stats-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .session-date { margin-left: auto; white-space: nowrap; font-size: 0.8rem; opacity: 0.8; }
+  </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://typeskilly.pages.dev/"},{"@type":"ListItem","position":2,"name":"Dashboard","item":"https://typeskilly.pages.dev/student-dashboard"}]}
 </script>
@@ -101,7 +106,12 @@
         </div>
 
         <div id="dash-content" class="hidden">
-          <div class="dashboard-grid-3">
+          <div class="dashboard-grid-3 dash-stats-grid">
+            <div class="dash-stat-card card-lift">
+              <div class="dash-icon" style="background:#E0F2FE;color:#0284C7">&#x1F3AF;</div>
+              <span class="dash-value" id="dash-sessions">0</span>
+              <span class="dash-label">Sessions Completed</span>
+            </div>
             <div class="dash-stat-card card-lift">
               <div class="dash-icon" style="background:var(--primary-light);color:var(--primary)">&#x26A1;</div>
               <span class="dash-value" id="dash-wpm">0</span>
@@ -116,6 +126,11 @@
               <div class="dash-icon" style="background:#FED7AA;color:var(--warning)">&#x1F4DA;</div>
               <span class="dash-value" id="dash-lessons">0</span>
               <span class="dash-label">Lessons Done</span>
+            </div>
+            <div class="dash-stat-card card-lift">
+              <div class="dash-icon" style="background:#EDE9FE;color:#6D28D9">&#x23F1;</div>
+              <span class="dash-value" id="dash-tests">0</span>
+              <span class="dash-label">Speed Tests Taken</span>
             </div>
             <div class="dash-stat-card card-lift">
               <div class="dash-icon" style="background:#F3E8FF;color:#7C3AED">&#x1F525;</div>
@@ -165,6 +180,14 @@
                 <div class="activity-item">
                   <span class="activity-dot blue"></span>
                   <span>No activity yet. Start practicing!</span>
+                </div>
+              </div>
+              <h3 class="mt-6">Recent sessions</h3>
+              <p class="text-secondary" style="font-size:.8rem;margin:-8px 0 12px">Your latest speed tests and practice rounds, with the speed you reached.</p>
+              <div class="activity-list" id="recent-sessions-list">
+                <div class="activity-item">
+                  <span class="activity-dot blue"></span>
+                  <span>No sessions recorded yet.</span>
                 </div>
               </div>
               <h3 class="mt-6">Recommendations</h3>
@@ -228,7 +251,7 @@
           </div>
 
           <div class="text-center mt-6">
-            <p class="text-secondary mb-4">Your data is saved locally on your device. No account needed.</p>
+            <p class="text-secondary mb-4">Your progress is linked to your Google sign-in and saved in this browser. Sign out on a shared device to keep it private.</p>
           </div>
         </div>
       </div>
