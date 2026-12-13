@@ -83,12 +83,12 @@
       <div class="container">
         <div class="lessons-brand">
           <a href="index.html" class="lessons-logo">
-            <img src="assets/img/logo.webp" alt="TypeSkill" class="lessons-logo-image">
+            <img src="assets/img/logo.webp" alt="TypeSkill" class="lessons-logo-image" width="600" height="200">
           </a>
           <div class="student-badge">
             <span class="badge-icon">🌱</span>
             <span class="badge-text">TypeSkill Beginner <span class="badge-rank">1/5</span></span>
-            <span class="badge-xp" id="badge-xp">0 / 7,000 XP</span>
+            <span class="badge-xp" id="badge-xp">0 / 5,000 XP</span>
           </div>
         </div>
         <div class="lessons-stats">
@@ -135,11 +135,11 @@
         </div>
 
         <nav class="category-tabs" aria-label="Lesson categories">
-          <button class="category-tab active" data-category="all">Learn to Type</button>
-          <button class="category-tab" data-category="applied">Applied Typing</button>
-          <button class="category-tab" data-category="beyond">Beyond Typing</button>
-          <button class="category-tab" data-category="computer">Computer Applications</button>
-          <button class="category-tab" data-category="adaptive">Adaptive Practice</button>
+          <button class="category-tab active" data-category="all" aria-pressed="true">Learn to Type</button>
+          <button class="category-tab" data-category="applied" aria-pressed="false">Applied Typing</button>
+          <button class="category-tab" data-category="beyond" aria-pressed="false">Beyond Typing</button>
+          <button class="category-tab" data-category="computer" aria-pressed="false">Computer Applications</button>
+          <button class="category-tab" data-category="adaptive" aria-pressed="false">Adaptive Practice</button>
         </nav>
 
         <div class="sidebar-divider"></div>
@@ -149,7 +149,7 @@
             <span class="unit-progress-label">Overall Progress</span>
             <span class="unit-progress-value" id="overall-progress-value">0%</span>
           </div>
-          <div class="progress-bar">
+          <div class="progress-bar" role="progressbar" aria-label="Overall lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div class="progress-fill" id="overall-progress-fill"></div>
           </div>
           <p class="unit-progress-note" id="unit-progress-note">Complete lessons to unlock the next unit.</p>
@@ -163,8 +163,9 @@
       <!-- ===== Right: units & lessons ===== -->
       <section class="lessons-main" id="lessons-main">
         <div class="lessons-empty" id="lessons-empty" style="display:none">
-          <p>No lessons match this category.</p>
+          <p>No lessons in this category yet.</p>
           <p class="muted">Try a different category tab.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="empty-show-all">Show all lessons</button>
         </div>
         <div id="lessons-units"></div>
       </section>
@@ -254,7 +255,12 @@
     }
     function escHtml(s) {
       if (!s) return '';
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function formatTime(totalSeconds) {
+      var s = Math.max(0, Math.floor(totalSeconds || 0));
+      return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
     }
     function getLesson(id) {
       return (typeof LESSON_DATA !== 'undefined') ? LESSON_DATA.find(function(l) { return l.id === id; }) : null;
@@ -281,25 +287,28 @@
       var totalAcc = 0;
       var wpmCount = 0;
       var accCount = 0;
+      var totalSeconds = 0;
       ids.forEach(function(id) {
         var p = progress[id];
         if (!p) return;
         if (p.completed) completed++;
         if (p.bestWpm) { totalWpm += p.bestWpm; wpmCount++; }
         if (p.bestAccuracy) { totalAcc += p.bestAccuracy; accCount++; }
+        if (p.practiceSeconds) totalSeconds += p.practiceSeconds;
       });
       var avgWpm = wpmCount ? Math.round(totalWpm / wpmCount) : 0;
       var avgAcc = accCount ? Math.round(totalAcc / accCount) : 0;
 
+      // Levels advance every 5 completed lessons; XP target matches the level.
       var level = completed >= 20 ? 5 : completed >= 15 ? 4 : completed >= 10 ? 3 : completed >= 5 ? 2 : 1;
-      var xp = completed * 1000;
-      var xpNeeded = 7000;
+      var xp = Math.min(completed * 1000, 20000);
+      var xpNeeded = level < 5 ? level * 5000 : 20000;
 
       if (statWpm) statWpm.textContent = avgWpm;
       if (statAcc) statAcc.textContent = avgAcc + '%';
-      if (statTime) statTime.textContent = '0:00';
+      if (statTime) statTime.textContent = formatTime(totalSeconds);
       if (statLevel) statLevel.textContent = level;
-      if (badgeXp) badgeXp.textContent = xp + ' / ' + xpNeeded + ' XP';
+      if (badgeXp) badgeXp.textContent = xp.toLocaleString('en-US') + ' / ' + xpNeeded.toLocaleString('en-US') + ' XP';
 
       var badgeText = document.querySelector('.badge-text');
       var ranks = ['Beginner', 'Novice', 'Intermediate', 'Proficient', 'Advanced'];
@@ -334,23 +343,24 @@
       if (!container) return;
       container.innerHTML = '';
 
+      if (typeof UNIT_DATA === 'undefined') return;
+
       var selectedCategory = (typeof LESSON_CATEGORIES !== 'undefined') ?
         LESSON_CATEGORIES.find(function(c) { return c.id === categoryId; }) : null;
-
-      var unitsToShow = UNIT_DATA;
-      if (selectedCategory && selectedCategory.units && selectedCategory.units.length > 0) {
-        unitsToShow = UNIT_DATA.filter(function(u) { return selectedCategory.units.indexOf(u.id) !== -1; });
-      }
+      var categoryUnits = selectedCategory && Array.isArray(selectedCategory.units)
+        ? selectedCategory.units : null;
+      var unitsToShow = categoryUnits
+        ? UNIT_DATA.filter(function(u) { return categoryUnits.indexOf(u.id) !== -1; })
+        : UNIT_DATA;
 
       if (unitsToShow.length === 0) {
         if (emptyEl) emptyEl.style.display = 'block';
-        container.appendChild(emptyEl);
         updateOverallUI();
         return;
       }
       if (emptyEl) emptyEl.style.display = 'none';
 
-      UNIT_DATA.forEach(function(unit) {
+      unitsToShow.forEach(function(unit) {
         var up = unitProgress(unit);
         var unitEl = document.createElement('div');
         unitEl.className = 'lesson-unit';
@@ -361,12 +371,12 @@
           if (!lesson) return;
           var lp = progress[id] || {};
           var completed = lp.completed === true;
-          var unlocked = true; // all lessons accessible; previous-unit gating handled visually
           var bestWpm = lp.bestWpm || 0;
           var bestAcc = lp.bestAccuracy || 0;
+          var wordCount = ((lesson.practiceText || '').match(/\S+/g) || []).length;
 
-                        var cardHtml =
-            '<article class="lesson-card' + (completed ? ' completed' : '') + (unlocked ? '' : ' locked') + '">' +
+          var cardHtml =
+            '<article class="lesson-card' + (completed ? ' completed' : '') + '">' +
             '<div class="lesson-card-header">' +
             '<span class="lesson-number">' + (unit.lessons.indexOf(id) + 1) + '</span>' +
             '<span class="lesson-badge level-' + lesson.level + '">' + escHtml(lesson.level) + '</span>' +
@@ -374,13 +384,13 @@
             '<h3 class="lesson-card-title">' + escHtml(lesson.title) + '</h3>' +
             '<p class="lesson-card-desc">' + escHtml(lesson.description) + '</p>' +
             '<div class="lesson-card-meta">' +
-            '<span><span class="meta-icon">⏱</span>' + lesson.estimatedMinutes + ' min</span>' +
-            '<span><span class="meta-icon">🔤</span>' + lesson.practiceText.split(' ').length + ' words</span>' +
-            '<span><span class="meta-icon">🎯</span>Target ' + lesson.wpmTarget + ' WPM</span>' +
+            '<span><span class="meta-icon">⏱</span>' + (lesson.estimatedMinutes || 0) + ' min</span>' +
+            '<span><span class="meta-icon">🔤</span>' + wordCount + ' words</span>' +
+            '<span><span class="meta-icon">🎯</span>Target ' + (lesson.wpmTarget || 0) + ' WPM</span>' +
             '</div>' +
             '<div class="lesson-progress-bar"><div class="lesson-progress-fill" style="width:' + (completed ? 100 : 0) + '%"></div></div>' +
             '<div class="lesson-card-actions">' +
-            '<a href="lesson-player.html?lesson=' + escHtml(id) + '" class="lesson-btn lesson-btn-primary' + (unlocked ? '' : ' disabled') + '">' +
+            '<a href="lesson-player.html?lesson=' + escHtml(id) + '" class="lesson-btn lesson-btn-primary">' +
             (completed ? 'Review' : 'Start') +
             '</a>' +
             (completed ? '<span class="lesson-card-result">Best: ' + bestWpm + ' WPM / ' + bestAcc + '%</span>' : '') +
@@ -399,9 +409,8 @@
           '</div>' +
           '<span class="unit-pct">' + unitPct + '%</span>' +
           '</div>' +
-          '<div class="unit-progress-bar"><div class="unit-progress-fill" style="width:' + unitPct + '%"></div></div>' +
-          '<div class="lesson-grid">' + lessonCards + '</div>' +
-          '</div>';
+          '<div class="unit-progress-bar" role="progressbar" aria-label="' + escHtml(unit.title) + ' progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + unitPct + '"><div class="unit-progress-fill" style="width:' + unitPct + '%"></div></div>' +
+          '<div class="lesson-grid">' + lessonCards + '</div>';
         container.appendChild(unitEl);
       });
 
@@ -414,6 +423,7 @@
       var val = document.getElementById('overall-progress-value');
       var note = document.getElementById('unit-progress-note');
       if (fill) fill.style.width = op.pct + '%';
+      if (fill && fill.parentNode) fill.parentNode.setAttribute('aria-valuenow', String(op.pct));
       if (val) val.textContent = op.pct + '%';
       if (note) note.textContent = op.done + ' of ' + op.total + ' lessons completed';
 
@@ -425,17 +435,19 @@
     }
 
     // ---- category tab switching ----
-    document.querySelectorAll('.category-tab').forEach(function(tab) {
-      tab.addEventListener('click', function() {
-        document.querySelectorAll('.category-tab').forEach(function(t) {
-          t.classList.remove('active');
-          t.setAttribute('aria-pressed', 'false');
-        });
-        tab.classList.add('active');
-        tab.setAttribute('aria-pressed', 'true');
-        renderLessons(tab.getAttribute('data-category'));
+    function selectCategory(categoryId) {
+      document.querySelectorAll('.category-tab').forEach(function(t) {
+        var active = t.getAttribute('data-category') === categoryId;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      renderLessons(categoryId);
+    }
+    document.querySelectorAll('.category-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() { selectCategory(tab.getAttribute('data-category')); });
     });
+    var showAllBtn = document.getElementById('empty-show-all');
+    if (showAllBtn) showAllBtn.addEventListener('click', function() { selectCategory('all'); });
 
     // ---- expose result recording for the lesson player (global) ----
     window.typeskillLessons = {
@@ -447,7 +459,8 @@
         p.completedAt = new Date().toISOString();
         progress[lessonId] = p;
         safeSet(PROGRESS_KEY, progress);
-        renderLessons(document.querySelector('.category-tab.active').getAttribute('data-category'));
+        var activeTab = document.querySelector('.category-tab.active');
+        renderLessons(activeTab ? activeTab.getAttribute('data-category') : 'all');
       }
     };
 

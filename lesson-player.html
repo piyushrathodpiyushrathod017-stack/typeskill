@@ -1972,6 +1972,7 @@
         lp.lastAccuracy = accuracy;
         lp.lastWpm = wpm;
         lp.attempts = (lp.attempts || 0) + 1;
+        lp.practiceSeconds = (lp.practiceSeconds || 0) + (elapsedSeconds || 0);
         prog[id] = lp;
         localStorage.setItem('typeskill_lessons', JSON.stringify(prog));
         window.dispatchEvent(new CustomEvent('typeskill:lesson-result', {
